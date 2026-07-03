@@ -1,0 +1,973 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top left, rgba(102, 126, 234, 0.18), transparent 25%),
+                radial-gradient(circle at bottom right, rgba(255, 169, 92, 0.14), transparent 22%),
+                linear-gradient(135deg, #eef3ff 0%, #f7fbff 50%, #ffffff 100%);
+    min-height: 100vh;
+    color: #1f2432;
+}
+
+/* ========== PAGE MANAGEMENT ========== */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ========== LOGIN & REGISTER PAGES ========== */
+.login-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-box {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 420px;
+    width: 100%;
+    padding: 40px;
+}
+
+.logo-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #667eea;
+}
+
+.logo-sub {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* ========== FORM STYLES ========== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: 0.2s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.1);
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    padding: 14px;
+    background: #95a5a6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #7f8c8d;
+}
+
+.counter-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 6px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.counter-btn:hover {
+    background: #764ba2;
+}
+
+.switch-text {
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.switch-text a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.switch-text a:hover {
+    text-decoration: underline;
+}
+
+/* ========== HEADER & NAVIGATION ========== */
+.header {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-info {
+    font-weight: 600;
+    color: #667eea;
+}
+
+.logout-btn {
+    padding: 8px 16px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #c0392b;
+}
+
+/* ========== CONTAINER ========== */
+.container {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* ========== FEATURE BANNER ========== */
+.feature-banner {
+    background: linear-gradient(135deg, #4f79ff 0%, #79a0ff 48%, #b7d8ff 100%);
+    color: white;
+    border-radius: 18px;
+    padding: 28px 30px;
+    margin-bottom: 32px;
+    box-shadow: 0 18px 40px rgba(79, 121, 255, 0.18);
+}
+
+.feature-banner h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.feature-banner p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.feature-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+.banner-cta {
+    background: white;
+    color: #3b5fd1;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(59,95,209,0.12);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.banner-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(59,95,209,0.18);
+}
+
+.highlight-badge {
+    display: inline-block;
+    background: #c0392b;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.section-toggle,
+.flight-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.tab-btn,
+.subtab-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background: white;
+    color: #444;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.tab-btn.active,
+.subtab-btn.active {
+    background: #667eea;
+    color: white;
+    border-color: #5565cf;
+}
+
+.tab-btn:hover,
+.subtab-btn:hover {
+    background: #f0f4ff;
+}
+
+.section-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.buddy-mode-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.buddy-mode-row input {
+    width: 18px;
+    height: 18px;
+}
+
+.buddy-mode-row label {
+    flex: 1;
+    cursor: pointer;
+}
+
+.optional-tag {
+    font-size: 0.85rem;
+    color: #667eea;
+    margin-left: 6px;
+}
+
+.optional-note {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 8px;
+}
+
+.info-note {
+    background: #e7f4ff;
+    border-left: 4px solid #4f79ff;
+    color: #1a3463;
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+/* ========== BOOKING SECTION ========== */
+.booking-section {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 1.3rem;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.transport-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.transport-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(243,247,255,0.98) 100%);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    border: 1px solid rgba(102, 126, 234, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+.transport-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(102, 126, 234, 0.08);
+    transform: translate(30%, -30%);
+    pointer-events: none;
+}
+
+.transport-card.flight-card::before {
+    background: rgba(255, 169, 92, 0.12);
+}
+
+.transport-card.train-card::before {
+    background: rgba(38, 198, 218, 0.12);
+}
+
+.transport-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.12);
+}
+
+.transport-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.transport-badge,
+.category-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.transport-badge {
+    background: rgba(102, 126, 234, 0.12);
+    color: #3446b2;
+}
+
+.category-badge {
+    background: rgba(255, 153, 51, 0.14);
+    color: #b25d00;
+}
+
+.transport-card.flight-card .transport-badge {
+    background: rgba(255, 169, 92, 0.16);
+    color: #c96f00;
+}
+
+.transport-card.train-card .transport-badge {
+    background: rgba(38, 198, 218, 0.14);
+    color: #00727d;
+}
+
+.transport-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.transport-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1f2a46;
+    line-height: 1.2;
+    max-width: 70%;
+}
+
+.transport-type {
+    font-size: 0.8rem;
+    background: #667eea;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 16px;
+}
+
+.transport-card.flight-card .transport-type {
+    background: linear-gradient(135deg, #ffb347, #ffcc33);
+}
+
+.transport-card.train-card .transport-type {
+    background: linear-gradient(135deg, #3ddc97, #24a0ff);
+}
+
+.transport-route {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.route-divider {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, #667eea, transparent);
+}
+
+.transport-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.detail-item {
+    font-size: 0.9rem;
+}
+
+.detail-label {
+    color: #666;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.detail-value {
+    font-weight: 600;
+    color: #333;
+}
+
+.transport-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.transport-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2f3d84;
+}
+
+.transport-seats {
+    font-size: 0.85rem;
+    color: #27ae60;
+    font-weight: 600;
+}
+
+.transport-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.book-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.25s ease;
+    box-shadow: 0 8px 18px rgba(102, 126, 234, 0.18);
+}
+
+.book-btn:hover {
+    background: #4f63d2;
+    transform: translateY(-1px);
+}
+
+.transport-card.flight-card .book-btn {
+    background: linear-gradient(135deg, #ff9f43, #ffcc33);
+    box-shadow: 0 8px 18px rgba(255, 153, 51, 0.22);
+}
+
+.transport-card.flight-card .book-btn:hover {
+    background: linear-gradient(135deg, #ffb347, #ffd54f);
+}
+
+.transport-card.train-card .book-btn {
+    background: linear-gradient(135deg, #26c6da, #47b4fc);
+    box-shadow: 0 8px 18px rgba(38, 198, 218, 0.22);
+}
+
+.transport-card.train-card .book-btn:hover {
+    background: linear-gradient(135deg, #2ebfdf, #60b8ff);
+}
+
+/* ========== BOOKING CARD ========== */
+.booking-card {
+    background: white;
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.info-box {
+    background: #fff3cd;
+    border-left: 4px solid #f39c12;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+.info-box strong {
+    color: #856404;
+}
+
+.selected-transport {
+    background: #e8f4f8;
+    border-left-color: #667eea;
+}
+
+.buddy-info {
+    background: #f0f8ff;
+    border-left-color: #667eea;
+}
+
+/* ========== PASSENGER FORM ========== */
+.passenger-group {
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: 0.2s;
+}
+
+.passenger-group.active {
+    border-color: #667eea;
+    background: #f0f7ff;
+}
+
+.passenger-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.passenger-number {
+    font-weight: 600;
+    color: #667eea;
+}
+
+.remove-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: 0.2s;
+}
+
+.remove-btn:hover {
+    background: #c0392b;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.counter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.counter-display {
+    width: 60px !important;
+    text-align: center;
+    border: 2px solid #e0e0e0 !important;
+    padding: 10px !important;
+}
+
+/* ========== PRICE SECTION ========== */
+.price-section {
+    background: #f5f5f5;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 0.95rem;
+}
+
+.price-row.total {
+    border-bottom: none;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #667eea;
+    padding: 15px 0;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 2px solid #e0e0e0;
+}
+
+/* ========== ACTION BAR ========== */
+.action-bar {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* ========== PAYMENT PAGE ========== */
+.payment-summary {
+    background: #f5f5f5;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.payment-summary h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 0.95rem;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-top: 2px solid #e0e0e0;
+    margin-top: 15px;
+    font-size: 1.1rem;
+    color: #667eea;
+}
+
+/* ========== PAYMENT FORM ========== */
+.payment-form {
+    background: white;
+}
+
+.payment-form h3 {
+    font-size: 1.1rem;
+    margin: 20px 0 15px;
+    color: #333;
+}
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.payment-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.payment-option input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.payment-label {
+    display: block;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.payment-option input:checked + .payment-label {
+    border-color: #667eea;
+    background: #f0f7ff;
+    color: #667eea;
+}
+
+.card-form {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.upi-form {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+/* ========== CONFIRMATION PAGE ========== */
+.confirmation-card {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background: #27ae60;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    margin: 0 auto 20px;
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+}
+
+.confirmation-card h2 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.confirmation-message {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.05rem;
+}
+
+.confirmation-details {
+    background: #f5f5f5;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 0.95rem;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #333;
+}
+
+.detail-value {
+    color: #667eea;
+    font-weight: 600;
+}
+
+.passengers-list {
+    background: #f9f9f9;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.passengers-list h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.passenger-item {
+    background: white;
+    padding: 12px 15px;
+    border-left: 3px solid #667eea;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+.passenger-item:last-child {
+    margin-bottom: 0;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 768px) {
+    .grid-2,
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .transport-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-bar {
+        flex-direction: column;
+    }
+
+    .action-bar button {
+        width: 100%;
+    }
+
+    .payment-methods {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .feature-banner {
+        padding: 15px;
+    }
+
+    .feature-banner h2 {
+        font-size: 1.2rem;
+    }
+
+    .login-box {
+        padding: 25px;
+    }
+
+    .booking-card {
+        padding: 20px;
+    }
+
+    .confirmation-card {
+        padding: 25px;
+    }
+
+    .transport-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .logo-text {
+        font-size: 1.5rem;
+    }
+
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .counter-group {
+        width: 100%;
+    }
+
+    .counter-btn {
+        flex: 1;
+        width: auto;
+    }
+
+    .counter-display {
+        flex: 1 !important;
+        width: auto !important;
+    }
+}
